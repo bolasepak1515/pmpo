@@ -1,0 +1,653 @@
+.header {
+  max-width: 1800px;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.eyebrow {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.record-count {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  align-self: flex-end;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 47, 102, 0.25);
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--surface);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(5, 47, 102, 0.06);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  border: 1px solid var(--border);
+}
+
+.modal-header {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.modal-content {
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.detail-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  font-size: 0.82rem;
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.wrapper {
+  max-width: 1800px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeUp 0.4s 0.05s ease both;
+  box-shadow: 0 1px 3px rgba(7, 35, 74, 0.04), 0 8px 32px rgba(5, 47, 102, 0.04);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.toolbar-left {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.global-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.global-search svg {
+  position: absolute;
+  left: 0.65rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.global-search input {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem 0.45rem 2.1rem;
+  color: var(--text-primary);
+  width: 240px;
+  outline: none;
+  transition: box-shadow 0.15s;
+}
+
+.global-search input:focus {
+  box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.08);
+}
+
+.pill-btn {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
+.pill-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.artwork-btn {
+  background: #0078d7;
+  border-color: #0078d7;
+  color: white;
+}
+
+.artwork-btn:hover {
+  background: #005ea6;
+  border-color: #005ea6;
+}
+
+.refresh-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.refresh-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.refresh-btn svg {
+  transition: transform 0.5s ease;
+}
+
+.refresh-btn.spinning svg {
+  animation: spin 0.7s linear infinite;
+}
+
+.refresh-countdown {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.countdown-ring {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.countdown-ring svg {
+  transform: rotate(-90deg);
+}
+
+.countdown-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.countdown-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 310px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+thead tr:first-child th {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 0.75rem 0.55rem;
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  vertical-align: bottom;
+  cursor: pointer;
+  user-select: none;
+}
+
+thead tr:first-child th .col-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sort-icon {
+  color: var(--text-secondary);
+  opacity: 0.4;
+  font-size: 0.65rem;
+  transition: opacity 0.15s;
+}
+
+th:hover .sort-icon {
+  opacity: 1;
+}
+
+th.sort-asc .sort-icon,
+th.sort-desc .sort-icon {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+thead tr.filter-row th {
+  background: var(--surface2);
+  padding: 0.3rem 0.5rem 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.filter-row input {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.68rem;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0.25rem 0.4rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 60px;
+}
+
+.filter-row input:focus {
+  border-color: var(--border);
+  box-shadow: 0 0 0 2px rgba(0, 94, 184, 0.05);
+}
+
+.filter-row input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.filter-row input:not(:placeholder-shown) {
+  border-color: var(--accent);
+  background: #f7fbff;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+  animation: fadeIn 0.15s ease both;
+  cursor: pointer;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--row-hover);
+}
+
+td {
+  padding: 0.55rem 0.75rem;
+  white-space: nowrap;
+  font-size: 0.775rem;
+  vertical-align: middle;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+td[data-col="Received"] span,
+td[data-col="ReceivedComplete"] span {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+td[data-col="ReceiptDate"],
+td[data-col="DueDate"],
+td[data-col="OrderDat"] {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+td[data-col="OurQty"],
+td[data-col="Order Qty"],
+td[data-col="POLine"],
+td[data-col="PORelNum"] {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+td[data-col="PONUM"],
+td[data-col="PartNum"] {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+td[data-col="Name"] {
+  font-weight: 600;
+  max-width: 160px;
+}
+
+.badge-true {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.badge-false {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.state-message {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-top-color: var(--text-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.pagination-bar.hidden {
+  display: none;
+}
+
+.pagination-info {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 160px;
+}
+
+.pagination-info strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pg-btn {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.72rem;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.pg-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.pg-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.pg-btn.pg-ellipsis {
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-size-label {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.page-size-select {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.12s;
+}
+
+.page-size-select:focus {
+  border-color: var(--accent);
+}
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-family: "Roboto Mono", monospace;
+  gap: 1rem;
+}
+
+.statusbar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+.statusbar-dot.loading {
+  background: #f0a500;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.statusbar-dot.error {
+  background: #c0392b;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.loader-container {
+  display: flex;
+}
+
+.loader-container.hidden {
+  display: none;
+}
+
+.table-scroll.hidden {
+  display: none;
+}
