@@ -1,0 +1,8 @@
+const fs = require("fs")
+const file = fs.readFileSync("src/App.tsx", "utf8")
+const lines = file.split("\n")
+console.log("Line 399:", lines[398])
+console.log("Line 400:", lines[399])
+console.log("Line 401:", lines[400])
+console.log("Line 402:", lines[401])
+console.log("Line 403:", lines[402])
